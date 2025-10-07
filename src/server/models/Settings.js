@@ -1,0 +1,11 @@
+const mongoose = require('mongoose');
+
+const settingsSchema = new mongoose.Schema({
+  penaltyAmount: {
+    type: Number,
+    required: true,
+    default: 100,
+  },
+});
+
+module.exports = mongoose.model('Settings', settingsSchema);

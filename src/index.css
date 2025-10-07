@@ -1,0 +1,513 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --primary-hover: 221.2 83.2% 48%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    
+    /* Cooperative Society specific colors */
+    --sidebar: 220 13% 91%;
+    --sidebar-foreground: 220 9% 46%;
+    --sidebar-hover: 220 13% 85%;
+    --success: 142 76% 36%;
+    --success-foreground: 355 100% 97%;
+    --success-hover: 142 76% 32%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
+    --warning-hover: 38 92% 45%;
+    --danger: 0 84% 60%;
+    --danger-foreground: 0 0% 98%;
+    --danger-hover: 0 84% 55%;
+    
+    /* Section-specific colors */
+    --dashboard: 221 83% 53%;
+    --accounts: 142 76% 36%;
+    --loans: 38 92% 50%;
+    --transactions: 262 83% 58%;
+    --reports: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --primary-hover: 217.2 91.2% 65%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    
+    /* Cooperative Society specific colors - dark mode */
+    --sidebar: 217.2 32.6% 17.5%;
+    --sidebar-foreground: 215 20.2% 65.1%;
+    --sidebar-hover: 217.2 32.6% 22%;
+    --success: 142 70% 45%;
+    --success-foreground: 210 40% 98%;
+    --success-hover: 142 70% 50%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 210 40% 98%;
+    --warning-hover: 38 85% 60%;
+    --danger: 0 70% 50%;
+    --danger-foreground: 210 40% 98%;
+    --danger-hover: 0 70% 55%;
+    
+    /* Section-specific colors - dark mode */
+    --dashboard: 217.2 91.2% 59.8%;
+    --accounts: 142 70% 45%;
+    --loans: 38 85% 55%;
+    --transactions: 262 70% 50%;
+    --reports: 24 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Print Styles for Society Management System */
+
+/* Base print styles */
+@media print {
+  /* Hide non-printable elements */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 0.75in;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 10pt;
+      color: #666;
+    }
+  }
+
+  /* Body and general styling */
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000;
+    background: white;
+  }
+
+  /* Headers and titles */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000;
+    margin-top: 0;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20pt;
+    border-bottom: 2pt solid #000;
+    padding-bottom: 10pt;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-top: 15pt;
+    margin-bottom: 10pt;
+  }
+
+  h3 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 12pt;
+    margin-bottom: 8pt;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 1pt solid #000;
+    padding: 6pt 8pt;
+    vertical-align: top;
+    font-size: 10pt;
+  }
+
+  th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    text-align: center;
+    font-size: 11pt;
+  }
+
+  td {
+    text-align: left;
+  }
+
+  /* Right align numbers */
+  td:last-child, th:last-child {
+    text-align: right;
+  }
+
+  /* Zebra striping for readability */
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  /* Total rows */
+  tfoot td, .total-row td {
+    background-color: #e0e0e0;
+    font-weight: bold;
+  }
+
+  /* Cards and containers */
+  .card, .report-card {
+    border: 1pt solid #000;
+    margin: 10pt 0;
+    padding: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .card-header, .report-header {
+    border-bottom: 1pt solid #000;
+    margin-bottom: 10pt;
+    padding-bottom: 5pt;
+  }
+
+  /* Summary cards for reports */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10pt;
+    margin: 15pt 0;
+  }
+
+  .summary-card {
+    border: 1pt solid #000;
+    padding: 10pt;
+    text-align: center;
+  }
+
+  .summary-card .amount {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #000;
+  }
+
+  /* Print header */
+  .print-header {
+    text-align: center;
+    border-bottom: 2pt solid #000;
+    padding-bottom: 10pt;
+    margin-bottom: 20pt;
+  }
+
+  .print-header .society-name {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-bottom: 5pt;
+  }
+
+  .print-header .report-title {
+    font-size: 14pt;
+    margin-bottom: 5pt;
+  }
+
+  .print-header .report-period {
+    font-size: 11pt;
+    color: #666;
+  }
+
+  /* Footer */
+  .print-footer {
+    margin-top: 20pt;
+    padding-top: 10pt;
+    border-top: 1pt solid #000;
+    font-size: 9pt;
+    text-align: center;
+    color: #666;
+  }
+
+  /* Badges and status indicators */
+  .badge, .status-badge {
+    border: 1pt solid #000;
+    padding: 2pt 6pt;
+    font-size: 9pt;
+    font-weight: bold;
+  }
+
+  .badge.paid, .status-badge.paid {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  .badge.pending, .status-badge.pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  .badge.overdue, .status-badge.overdue {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  /* Buttons and interactive elements */
+  button, .btn {
+    display: none !important;
+  }
+
+  /* Form elements */
+  input, select, textarea {
+    display: none !important;
+  }
+
+  /* Links */
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #666;
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+  }
+
+  /* Member photos in reports */
+  .member-photo {
+    width: 40pt;
+    height: 40pt;
+    border: 1pt solid #000;
+    object-fit: cover;
+  }
+
+  /* Signature area */
+  .signature-area {
+    margin-top: 30pt;
+    border-top: 1pt solid #000;
+    padding-top: 20pt;
+    text-align: center;
+  }
+
+  .signature-line {
+    width: 200pt;
+    margin: 20pt auto 5pt;
+    border-bottom: 1pt solid #000;
+  }
+
+  /* Page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .no-page-break {
+    page-break-inside: avoid;
+  }
+
+  /* Specific report layouts */
+  .dues-report .summary-section {
+    margin: 20pt 0;
+  }
+
+  .dues-report .dues-table {
+    margin-top: 15pt;
+  }
+
+  /* Account statement specific styles */
+  .account-statement .statement-header {
+    text-align: center;
+    margin-bottom: 20pt;
+  }
+
+  .account-statement .account-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20pt;
+    margin-bottom: 20pt;
+  }
+
+  .account-statement .transaction-table {
+    margin-top: 15pt;
+  }
+
+  /* Invoice specific styles */
+  .invoice .invoice-header {
+    text-align: center;
+    margin-bottom: 20pt;
+  }
+
+  .invoice .billing-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20pt;
+    margin-bottom: 20pt;
+  }
+
+  .invoice .invoice-items {
+    margin: 20pt 0;
+  }
+
+  .invoice .invoice-total {
+    text-align: right;
+    margin-top: 20pt;
+    padding: 10pt;
+    border: 2pt solid #000;
+    background-color: #f0f0f0;
+  }
+
+  /* General ledger styles */
+  .general-ledger .ledger-entries {
+    margin-top: 15pt;
+  }
+
+  /* Reports dashboard styles */
+  .reports-dashboard .report-card {
+    margin: 15pt 0;
+  }
+
+  /* Utility classes */
+  .text-center {
+    text-align: center;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  .font-bold {
+    font-weight: bold;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  /* Responsive adjustments for print */
+  .grid {
+    display: block;
+  }
+
+  .grid > * {
+    margin-bottom: 10pt;
+  }
+
+  /* Print margins and spacing */
+  .print-mt-0 { margin-top: 0; }
+  .print-mt-1 { margin-top: 5pt; }
+  .print-mt-2 { margin-top: 10pt; }
+  .print-mt-3 { margin-top: 15pt; }
+  .print-mt-4 { margin-top: 20pt; }
+
+  .print-mb-0 { margin-bottom: 0; }
+  .print-mb-1 { margin-bottom: 5pt; }
+  .print-mb-2 { margin-bottom: 10pt; }
+  .print-mb-3 { margin-bottom: 15pt; }
+  .print-mb-4 { margin-bottom: 20pt; }
+
+  /* Color adjustments for print */
+  .text-primary {
+    color: #000;
+  }
+
+  .text-success {
+    color: #000;
+  }
+
+  .text-danger {
+    color: #000;
+  }
+
+  .text-muted {
+    color: #666;
+  }
+
+  .bg-primary {
+    background-color: #f0f0f0;
+  }
+
+  .bg-success {
+    background-color: #d4edda;
+  }
+
+  .bg-danger {
+    background-color: #f8d7da;
+  }
+
+  .bg-muted {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Screen styles for print preview */
+@media screen {
+  .print-preview {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .print-preview h1, .print-preview h2, .print-preview h3 {
+    color: #333;
+  }
+}
